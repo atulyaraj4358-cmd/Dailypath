@@ -336,6 +336,9 @@
     else if (a === 'confirm-yes') closeConfirm(true);
     else if (a === 'confirm-no') closeConfirm(false);
     else if (a === 'logout') ask('Log out?', 'Your progress stays saved. You will need your password to get back in.', 'Log out').then(function (ok) { if (ok) { core.logout(); core.adminLogout(); render(); gate(); } });
+    else if (a === 'game-open') window.DPGame.open();
+    else if (a === 'game-close') window.DPGame.close();
+    else if (a === 'game-sound') window.DPGame.toggleSound();
     else if (a === 'gyan-open') openGyan();
     else if (a === 'gyan-close') { paceStop(); $('#gyan').hidden = true; }
     else if (a === 'pace-toggle') { if (pace.run) paceStop(); else paceStart(); }
