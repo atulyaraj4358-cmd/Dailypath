@@ -55,6 +55,12 @@
         <span class="gy-t">Angul Gyan <span class="hi">अंगुल ज्ञान</span></span>
         <span class="muted">Breath length, kumbhak and what the video claims. Plus a gentle breathing timer.</span>
       </button>
+
+      <h2>Chill</h2>
+      <button class="glass gyan-card play-card" data-action="game-open">
+        <span class="gy-t">Chain Pop <span class="hi">stress relief game</span></span>
+        <span class="muted">Swipe to pop glass bubbles. Chain reactions, rising notes, and tilt gravity on your phone.</span>
+      </button>
     </section>
 
     <section id="tab-path" class="tab" hidden aria-labelledby="screenTitle">
@@ -148,6 +154,16 @@
   </div>
 </div>
 
+<div class="game" id="game" role="dialog" aria-modal="true" aria-label="Chain Pop game" hidden>
+  <canvas id="gameCv"></canvas>
+  <div class="g-top">
+    <button class="btn ghost" data-action="game-close">Close</button>
+    <div class="g-score"><b id="gScore">0</b><span id="gBest">Best 0</span></div>
+    <button class="btn ghost" id="gSnd" data-action="game-sound" aria-pressed="true">Sound on</button>
+  </div>
+  <div class="g-hint" id="gHint">Swipe across the bubbles. Chain them for combos.</div>
+</div>
+
 <div class="modal gyan" id="gyan" role="dialog" aria-modal="true" aria-labelledby="gTitle" hidden>
   <div class="glass box adm">
     <div class="adm-head"><h3 id="gTitle">Angul Gyan</h3><button class="btn ghost" data-action="gyan-close">Close</button></div>
@@ -216,6 +232,7 @@
 </div>
 
 <script src="core.js"></script>
+<script src="game.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
