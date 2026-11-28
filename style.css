@@ -317,3 +317,22 @@ padding:calc(env(safe-area-inset-top) + 10px) max(12px,env(safe-area-inset-right
 .spin{width:38px;height:38px;border-radius:50%;border:3px solid rgba(255,255,255,.15);border-top-color:var(--accent);animation:spin .9s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .reduce .spin{animation-duration:2.5s}
+
+/* Featured website button */
+.feature{position:relative;display:flex;align-items:center;gap:14px;width:100%;margin-top:14px;padding:14px 16px;min-height:80px;text-align:left;overflow:hidden;
+border-radius:22px;border:1px solid rgba(var(--acc-rgb),.65);
+background:linear-gradient(135deg,rgba(var(--acc-rgb),.42),rgba(var(--acc-rgb),.14) 60%,rgba(255,255,255,.05));
+box-shadow:0 0 34px rgba(var(--acc-rgb),.38),0 12px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .15s ease-out}
+.feature:active{transform:scale(.97)}
+.f-ico{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;
+background:linear-gradient(160deg,#fff,var(--accent));box-shadow:0 0 22px rgba(var(--acc-rgb),.7)}
+.f-ico svg{width:26px;height:26px;fill:none;stroke:#06101f;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.f-txt b{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.f-txt small{font-size:13px;color:rgba(234,241,255,.75)}
+.f-go{flex:none;font-size:32px;line-height:1;color:var(--text);opacity:.85}
+.feature::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;pointer-events:none;
+background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);transform:translateX(-130%)}
+.tab.enter .feature::after{animation:sweep 1.3s ease-out .7s both}
+@keyframes sweep{to{transform:translateX(320%)}}
+.reduce .tab.enter .feature::after{animation:none}
