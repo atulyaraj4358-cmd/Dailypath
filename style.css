@@ -304,3 +304,16 @@ padding:calc(env(safe-area-inset-top) + 10px) max(12px,env(safe-area-inset-right
 .g-score span{font-size:12px;color:var(--muted)}
 .g-hint{position:absolute;left:0;right:0;bottom:calc(36px + env(safe-area-inset-bottom));text-align:center;color:var(--muted);pointer-events:none;transition:opacity .5s}
 .play-card{border-color:rgba(var(--acc-rgb),.35)}
+
+/* Embedded website */
+.site{position:fixed;inset:0;z-index:66;display:flex;flex-direction:column;background:#17120d}
+.s-top{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) max(10px,env(safe-area-inset-right)) 8px max(10px,env(safe-area-inset-left));background:rgba(10,18,44,.95);border-bottom:1px solid var(--line)}
+.s-title{flex:1;text-align:center;font-weight:700}
+.s-top .btn{padding:0 16px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.s-top .s-ico{padding:0;width:44px;font-size:20px}
+.s-body{position:relative;flex:1;min-height:0}
+.s-body iframe{display:block;width:100%;height:100%;border:0;background:#17120d}
+.s-load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:#17120d;color:var(--muted)}
+.spin{width:38px;height:38px;border-radius:50%;border:3px solid rgba(255,255,255,.15);border-top-color:var(--accent);animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.reduce .spin{animation-duration:2.5s}
