@@ -209,6 +209,19 @@
     else { err.textContent = 'Username ya password galat hai.'; $('#authPass').value = ''; }
   }
 
+  /* ---------- Your website, embedded ---------- */
+  var SITE_URL = 'https://atulyaraj4358-cmd.github.io/Writer/', siteT = 0, siteOk = false;
+  function loadSite() {
+    siteOk = false; $('#siteLoad').hidden = false; $('#siteMsg').textContent = 'Opening Inkwell...';
+    clearTimeout(siteT);
+    siteT = setTimeout(function () { if (!siteOk) $('#siteMsg').textContent = 'Taking a while. If it stays blank, open it in the browser.'; }, 9000);
+    $('#siteFrame').src = SITE_URL;
+  }
+  $('#siteFrame').addEventListener('load', function () {
+    if (!this.getAttribute('src')) return;
+    siteOk = true; clearTimeout(siteT); $('#siteLoad').hidden = true;
+  });
+
   /* ---------- Angul Gyan (claims from the shared video summary) ---------- */
   var GY_BASICS = [
     ['Kumbhak', 'Video ka claim: 1 minute saans rokne se aayu 12 minute badhti hai.'],
@@ -336,6 +349,9 @@
     else if (a === 'confirm-yes') closeConfirm(true);
     else if (a === 'confirm-no') closeConfirm(false);
     else if (a === 'logout') ask('Log out?', 'Your progress stays saved. You will need your password to get back in.', 'Log out').then(function (ok) { if (ok) { core.logout(); core.adminLogout(); render(); gate(); } });
+    else if (a === 'site-open') { $('#site').hidden = false; if (!$('#siteFrame').getAttribute('src')) loadSite(); }
+    else if (a === 'site-close') $('#site').hidden = true;
+    else if (a === 'site-reload') loadSite();
     else if (a === 'game-open') window.DPGame.open();
     else if (a === 'game-close') window.DPGame.close();
     else if (a === 'game-sound') window.DPGame.toggleSound();
