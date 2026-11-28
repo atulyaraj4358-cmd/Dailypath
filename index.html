@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060b1c">
+<title>Daily Path</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <div>
+      <h1 id="screenTitle">Home</h1>
+      <p class="sub" id="screenSub"></p>
+    </div>
+  </header>
+
+  <main>
+    <section id="tab-home" class="tab" aria-labelledby="screenTitle">
+      <div class="orb-wrap glass">
+        <div class="orb">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="ring-bg" cx="60" cy="60" r="54"/>
+            <circle class="ring ring2" id="dayRing2" cx="60" cy="60" r="54" transform="rotate(-90 60 60)"/>
+            <circle class="ring" id="dayRing" cx="60" cy="60" r="54" transform="rotate(-90 60 60)"/>
+          </svg>
+          <div class="orb-core">
+            <span class="orb-rank" id="orbRank"></span>
+            <span class="orb-xp" id="orbXp"></span>
+          </div>
+        </div>
+        <p class="orb-line" id="orbLine"></p>
+        <div class="bar"><i id="rankBar"></i></div>
+        <div class="chips">
+          <span class="chip" id="chipDay"></span>
+          <span class="chip" id="chipStreak"></span>
+        </div>
+      </div>
+
+      <h2>Quests</h2>
+      <ul class="list" id="questList"></ul>
+
+      <h2>Focus session</h2>
+      <div class="glass focus">
+        <div>
+          <div class="focus-time" id="focusTime">25:00</div>
+          <div class="muted" id="focusNote">25 minutes, +20 XP once a day</div>
+        </div>
+        <button class="btn" id="focusBtn" data-action="focus">Start</button>
+      </div>
+
+      <h2>Gyan</h2>
+      <button class="glass gyan-card" data-action="gyan-open">
+        <span class="gy-t">Angul Gyan <span class="hi">अंगुल ज्ञान</span></span>
+        <span class="muted">Breath length, kumbhak and what the video claims. Plus a gentle breathing timer.</span>
+      </button>
+    </section>
+
+    <section id="tab-path" class="tab" hidden aria-labelledby="screenTitle">
+      <ul class="list" id="pathList"></ul>
+    </section>
+
+    <section id="tab-gifts" class="tab" hidden aria-labelledby="screenTitle">
+      <div class="glass gift">
+        <div class="week" id="giftWeek"></div>
+        <p class="muted" id="giftNote"></p>
+        <button class="btn wide" id="giftBtn" data-action="claim">Claim gift</button>
+      </div>
+      <h2>History</h2>
+      <ul class="list" id="giftHistory"></ul>
+    </section>
+
+    <section id="tab-profile" class="tab" hidden aria-labelledby="screenTitle">
+      <div class="stats" id="stats"></div>
+      <h2>Settings</h2>
+      <div class="glass settings">
+        <div class="row">
+          <div><strong>Reduce motion</strong><div class="muted">Simple fades instead of the rank-up show</div></div>
+          <button class="switch" id="motionSwitch" role="switch" aria-checked="false" aria-label="Reduce motion" data-action="motion"></button>
+        </div>
+        <div class="row">
+          <div><strong id="acctName">Account</strong><div class="muted">Stays signed in on this device</div></div>
+          <button class="btn ghost" data-action="logout">Log out</button>
+        </div>
+        <div class="row">
+          <div><strong>Admin panel</strong><div class="muted">Admin login unlocks the tools. Everything else works like a normal user.</div></div>
+          <button class="btn ghost" data-action="admin-open">Open</button>
+        </div>
+        <p class="fine">Your account is local to this browser, with no server. The password is stored only as a salted hash. It is a casual lock, not strong security. To move to another device, use Export and Import in the admin panel.</p>
+        <button class="btn danger wide" data-action="reset">Reset progress</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="nav" aria-label="Main">
+    <button data-tab="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></button>
+    <button data-tab="path"><svg viewBox="0 0 24 24"><path d="M5 20V9l7-5 7 5v11M9 20v-6h6v6"/></svg><span>Path</span></button>
+    <button data-tab="gifts"><svg viewBox="0 0 24 24"><path d="M4 9h16v4H4zM6 13v7h12v-7M12 9v11M12 9c-3 0-4-4-1.5-4S12 9 12 9zm0 0c3 0 4-4 1.5-4S12 9 12 9z"/></svg><span>Gifts</span></button>
+    <button data-tab="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg><span>Profile</span></button>
+  </nav>
+</div>
+
+<button class="pill glass" id="xpPill" data-action="open-profile" aria-label="Total XP, open profile">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></svg>
+  <span id="pillNum">0</span>
+</button>
+
+<button class="fab glass" id="admFab" data-action="admin-open" aria-label="Open admin tools" hidden>Admin</button>
+
+<div class="fx" id="fx" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="rank-ov" id="rankOv" role="dialog" aria-modal="true" aria-label="Rank up" tabindex="-1" hidden>
+  <div class="stage"></div><div class="rays"></div><div class="burst"></div><div class="shock"></div><div class="confetti" id="confetti"></div>
+  <div class="rcard">
+    <div class="r-kick" id="rKick">Rank up</div>
+    <div class="r-badge" id="rBadge"></div>
+    <div class="r-name" id="rName"></div>
+    <div class="r-sub" id="rSub"></div>
+  </div>
+  <div class="half top"></div><div class="half bot"></div><div class="crack"></div><div class="flash"></div>
+  <div class="tap">Tap to continue</div>
+</div>
+
+<div class="modal" id="confirm" role="alertdialog" aria-modal="true" aria-labelledby="cTitle" hidden>
+  <div class="glass box">
+    <h3 id="cTitle"></h3>
+    <p class="muted" id="cText"></p>
+    <div class="actions">
+      <button class="btn ghost" data-action="confirm-no">Cancel</button>
+      <button class="btn danger" id="cOk" data-action="confirm-yes">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal lock" id="lock" role="dialog" aria-modal="true" aria-labelledby="lTitle" hidden>
+  <div class="glass box">
+    <h3 id="lTitle">Log in</h3>
+    <p class="muted" id="lText"></p>
+    <input class="field" id="authUser" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" placeholder="Username" aria-label="Username">
+    <input class="field" id="authPass" type="password" autocomplete="current-password" maxlength="64" placeholder="Password" aria-label="Password">
+    <p class="err" id="lErr" role="alert"></p>
+    <div class="actions">
+      <button class="btn ghost" id="lCancel" data-action="auth-cancel">Cancel</button>
+      <button class="btn" id="lOk" data-action="auth-submit">Log in</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal gyan" id="gyan" role="dialog" aria-modal="true" aria-labelledby="gTitle" hidden>
+  <div class="glass box adm">
+    <div class="adm-head"><h3 id="gTitle">Angul Gyan</h3><button class="btn ghost" data-action="gyan-close">Close</button></div>
+    <p class="note">Ye video ke claims hain (Shiva Swarodaya ke naam se). Ye traditional beliefs hain, scientifically proven nahi, aur maine inhe independently verify nahi kiya hai.</p>
+
+    <h4>Basics <span class="hi">मूल बातें</span></h4>
+    <ul class="gy-list" id="gyBasics"></ul>
+
+    <h4>Bahar jaati saans kam karne par <span class="hi">सिद्धियाँ (claims)</span></h4>
+    <ul class="gy-list" id="gyList"></ul>
+
+    <h4>Breathing timer</h4>
+    <div class="pacer"><div class="pace-dot" id="paceDot"></div><div class="pace-txt" id="paceTxt" aria-live="polite">Ready</div></div>
+    <p class="muted center">Breathe in 4s, hold softly 2s, breathe out 6s. 6 rounds, about 72 seconds.</p>
+    <button class="btn wide" id="paceBtn" data-action="pace-toggle">Start</button>
+    <p class="note warn">Safety: saans ko zor lagakar mat roko. Chakkar ya takleef ho to turant normal saans lo. Gaadi chalate waqt ya paani mein ye mat karo. Dil, BP ya pregnancy ki problem ho to doctor se pooch lo. Lambi kumbhak ke aayu badhane wale claim ka koi medical proof nahi hai.</p>
+  </div>
+</div>
+
+<div class="modal admin" id="admin" role="dialog" aria-modal="true" aria-labelledby="aTitle" hidden>
+  <div class="glass box adm">
+    <div class="adm-head"><h3 id="aTitle">Admin panel</h3><button class="btn ghost" data-action="adm-close">Close</button></div>
+    <p class="muted" id="admStatus"></p>
+
+    <h4>XP</h4>
+    <div class="grid3">
+      <button class="btn" data-action="adm-add" data-n="10">+10</button>
+      <button class="btn" data-action="adm-add" data-n="50">+50</button>
+      <button class="btn" data-action="adm-add" data-n="100">+100</button>
+    </div>
+    <div class="inline"><input class="field" id="admXp" type="number" inputmode="numeric" min="0" max="1000" placeholder="Amount" aria-label="XP amount">
+      <button class="btn ghost" data-action="adm-add-custom">Add</button><button class="btn ghost" data-action="adm-set">Set</button></div>
+
+    <h4>Animations</h4>
+    <div class="inline"><select class="field" id="admRank" aria-label="Rank to preview"></select>
+      <button class="btn" data-action="adm-play">Play</button></div>
+    <div class="grid2">
+      <button class="btn ghost" data-action="adm-chain">Queue 3 ranks</button>
+      <button class="btn ghost" data-action="adm-beast">BEAST gold</button>
+      <button class="btn ghost" data-action="adm-float">+XP float</button>
+      <button class="btn ghost" data-action="adm-toast">Toast</button>
+    </div>
+
+    <h4>Day tools</h4>
+    <div class="grid2">
+      <button class="btn ghost" data-action="adm-resetday">Reset today</button>
+      <button class="btn ghost" data-action="adm-resetgift">Reset gift</button>
+      <button class="btn ghost" data-action="adm-focus">Finish focus now</button>
+      <button class="btn ghost" data-action="adm-nextday">Next day +1</button>
+      <button class="btn ghost" data-action="adm-realday">Back to real date</button>
+    </div>
+
+    <h4>Backup</h4>
+    <textarea class="field" id="admData" rows="3" spellcheck="false" aria-label="Backup data" placeholder="Export fills this box. Paste a backup here to import."></textarea>
+    <div class="grid2">
+      <button class="btn ghost" data-action="adm-export">Export</button>
+      <button class="btn ghost" data-action="adm-import">Import</button>
+    </div>
+
+    <h4>Session</h4>
+    <div class="grid2">
+      <button class="btn ghost" data-action="adm-logout-admin">Turn admin off</button>
+      <button class="btn danger" data-action="adm-logout-user">Log out everything</button>
+    </div>
+  </div>
+</div>
+
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
